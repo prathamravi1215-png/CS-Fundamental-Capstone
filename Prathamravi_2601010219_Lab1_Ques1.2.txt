@@ -1,0 +1,29 @@
+choice = input()
+num = input()
+
+if choice == "D2B":
+  num = int(num)
+  binary = ""
+
+  if num == 0:
+    binary = "0"
+  else:
+    while num > 0:
+      binary = str(num % 2) + binary
+      num = num // 2
+
+  print(binary)
+
+elif choice == "B2D":
+  decimal = 0
+  power = 0
+
+  for digit in num [::-1]:
+    if digit != "0" and digit != "1":
+      print("Invalid binary number")
+      break
+    decimal = decimal + int(digit) * (2** power)
+    power = power + 1
+  else:
+    print(decimal)
+    
